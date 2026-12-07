@@ -1,0 +1,1807 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap');
+ /* Importei fontes do google e baixei uma especifica */
+@font-face{
+    font-family:'Just Like Heaven';
+    src: url('../css/fonts/just-like-heaven.ttf') format('truetype');
+
+}
+@font-face {
+    font-family: 'Earwig Factory';
+    src: url('../css/fonts/earwig_factory.otf') format('opentype');
+}
+@font-face {
+    font-family: 'DK Longreach';
+    src: url('../css/fonts/DK Longreach.otf') format('opentype');
+}
+body{
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #18141d;
+    color: #f5eef9;
+}
+
+/* defini as fontes dos titulos */
+h1, h2, h3{
+    font-family: 'Playfair Display', serif;
+}
+
+/*suavizei a rolagem da pagina do html */
+html{
+    scroll-behavior: smooth;
+}
+
+/* Estilizar o cabecalho */
+
+header{
+    background-color: #21192d;
+    padding: 15px 40px;
+    /* colocar a logo e o menu um do lado do outro com o display: flex */
+    display: flex;  
+    justify-content: space-between;
+    align-items: center;
+
+    /* menu fixo quando rolar */
+    position:sticky;     
+    top: 0;
+    z-index: 100;  /*para o menu ficar acima dos elementos da pagina*/
+}
+
+.logo{
+    width: 65px;
+    /* tamanho da logo */
+    transition: all 0.3s ease-in-out; /* efeito de transição suave */
+}
+.logo:hover{
+    transform: scale(1.1); /* aumentar a logo quando passar o mouse por cima */
+    
+}
+/*botei o > pra estiliar so as listas dentro da nav, pq vou estilizar o submenu*/
+nav > ul{
+    list-style: none; /*tirar os marcadores da lista*/
+    display: flex;   /*alinhar os itens do menu horizontalmente*/
+    gap: 25px;     /* espaçamento entre os itens do menu */
+    margin: 0;
+    padding: 0;
+}
+
+nav a{
+    color: #ffffff;
+     text-decoration: none;  /*remover o traço do link*/
+     font-size: 16px;
+}
+
+nav a:hover{
+    color: #c8b4e6; /*cor do link quando o mouse passa por cima*/
+}
+
+nav a.ativo {
+    color: #c8b4e6; /*cor do link ativo*/
+    border-bottom: 2px solid #c8b4e6;
+}
+
+.apresentacao{
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.apresentacao h1{
+    font-size:60px;
+    margin: 0;
+}
+/* ai eu botei a fonte personalizada nos paragrafos e subtitulos */
+.apresentacao p { 
+    font-family: 'Just Like Heaven', cursive;
+    font-size: 35px;
+    color: #c8b4e6;
+    margin: 10px 0 0;
+}
+
+footer{
+    background-color: #21192d;
+    text-align: center;
+    padding: 25px 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #c8b4e6;
+}
+footer p{
+    margin: 5px 0;
+}
+.eras {
+    display: flex;
+    justify-content: center;    /*utilizei pra centralizar as imagens*/
+    gap: 20px;
+    padding: 20px 40px;
+}
+.painel{
+    flex: 1;  /*pra as tres imagens ficarem do mesmo tamanho*/
+    min-width: 1;
+    background-color: #21192d;
+    text-align: center;
+    border-radius: 15px;
+    overflow: hidden; /*pesquisei sobre essas propriedades p deixar as borda arrendondada e todas no msm tamanho*/
+}
+/* estilizar o titulo dos album */
+.painel h2 {
+    font-size: 25px;
+    margin: 20px 10px 10px;
+}
+/* estilizar os anos de lancamento */
+.painel p {
+    color: #c8b4e6;
+    margin: 10px 0 20px;
+}
+.painel a{
+    text-decoration: none;
+    color: #ffffff;
+    display: block; /*pro nome do album ocupar a largura da imagem*/
+}
+.painel img{
+    width: 100%;     /* largura da imagem*/
+    height:450px;    /* mesma altura pras tres imagem*/ 
+    object-fit: cover; /* ajeitar a imagem pra nao ficar deformada*/
+    display: block;  /*remove o espaço embaixo da image*/
+    transition: all 0.3s ease-in-out; /*efeito de zoom na imagem,  o ease in out é pra ela iniciar e acabar lento*/
+}
+.painel_imagem{
+    overflow: hidden; /*pra quando a imagem aumentar de tamanho ela n ultrapassar o painel*/
+}    
+.painel img:hover{
+    transform: scale(1.07);
+   
+}
+.sobre{
+    display: flex;
+    align-items:center;
+    gap: 40px; /*distanciar a imagem do texto*/
+    margin: 40px; /*botei so margin pra ficar alinhado com as tres eras e n ficar grudado do lado da pagina*/
+    background-color: #21192d;
+    padding: 40px;
+    border-radius: 15px;
+}
+.sobre img{
+    width: 350px;
+    height: 400px;
+    border-radius: 15px;
+    object-fit: cover;
+    transition: all 0.3s ease-in-out;
+}
+.sobre img:hover{
+    transform: scale(1.07);
+    
+}
+.sobre_texto h2{
+    font-size: 40px;
+    color:  #f5eef9;
+    margin-bottom: 20px;
+}
+.sobre_texto p{
+    font-size: 15px;
+    color:#ddd2e8;
+    line-height: 1.6; /*pesquisei a propriedade pra aumentar o espaçamento entre linhas do paragrafo*/
+}
+.sobre_texto a{
+    display: inline-block; /*pra o link ficar como um botao e n precisar criar um no html*/
+    background-color: #c8b4e6; 
+    color: #21192d;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+
+}
+.sobre_texto a:hover{
+    transform: scale(1.05);
+    transition: all 0.3s ease-in-out;
+    background-color: #e5d9f8; /* cor do botao quando o mouse passa por cima*/
+}
+.submenu{
+    display: none; /*escoder o sub menu*/
+    position: absolute;
+    top: 100%; /*ajustar posicao pra baixo do menu*/
+    left: 0;
+    background-color: #382c49;
+    width: 250px;
+    padding: 15px;
+    border-radius: 8px;
+    list-style: none; /*tirar as bolinhas*/
+    margin: 0;
+
+}
+.submenu a{
+    display: block;
+    padding: 12px;
+    border-radius: 6px;
+}
+.submenu a:hover{
+    background-color: #583d83;
+    color: #ffffff;
+}
+.queda{
+    position: relative;
+}
+.queda:hover .submenu{
+    display: block; /*pra ele descer quando passar o mouse por cima*/
+}
+.player{
+    position: fixed; /*deixar o player no canto da pagina*/
+    bottom: 20px;
+    right: 20px;
+
+    width: 300px;
+    background-color: #f5e8df;
+    color: #432829;
+    padding: 20px;
+    border-radius: 15px;
+    z-index: 200;
+}
+.player_texto:hover{
+    transform: scale(1.02);
+    transition: all 0.3s ease-in-out;
+    color: #922c3d;
+
+}
+.player img{
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: all 0.3s ease-in-out;
+}
+.player img:hover{
+    transform: scale(1.10);
+}
+.player audio{
+    width: 100%;
+    margin-top: 15px;
+}
+.player_info{
+    align-items: center;
+    gap: 15px;
+    display: flex;
+}
+#fechar{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%; 
+    background-color: #922c3d;
+    color: #ffffff;
+    border: none; /*tirar a borda da borda*/
+    transition: all 0.3s ease-in-out;
+}
+#fechar:hover{
+    transform: scale(1.10);
+    background-color: #ffffff;
+    color: #922c3d;
+}
+.player_chamada{
+    color: #922c3d;
+    margin: 0 0 20px;
+    font-size: 16px;
+}
+/* SOUR */
+
+/* Define as cores gerais da pagina */
+
+.tema_sour {
+    background-color: #ae9bd5;
+    color: #38234f;
+}
+
+/* Personaliza o cabecalho */
+
+.tema_sour header {
+    background-color: #7955a6;
+}
+
+.tema_sour nav a:hover{
+    color: #e8ddf5; /*cor do link quando o mouse passa por cima*/
+}
+
+.tema_sour footer {
+    background-color: #7955a6;
+    color: #ffffff;
+}
+/* cor dos links do menu */
+.tema_sour nav a {
+    color: #ffffff;
+}
+/*deixar a logo branca*/
+.tema_sour .logo {
+    filter: brightness(0) invert(1);
+}
+.tema_sour .submenu {
+    background-color: #68458f;
+}
+.tema_sour .submenu a:hover {
+    background-color: #e8ddf5;
+    color: #38234f;
+}
+.tema_sour nav a.ativo {
+    color: #e8ddf5;
+    border-bottom: 2px solid #c8b4e6;
+}
+.hero_sour{
+    text-align: center;
+    padding: 60px 20px;
+}
+.titulo_sour{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+.titulo_sour h2 {
+    font-family: 'Earwig Factory', sans-serif;
+    font-size: 45px;
+    font-weight: normal;
+}
+/* Define a aparencia dos recortes de papel */
+.titulo_sour span {
+    font-family: Arial, sans-serif;
+    font-size: 120px;
+    font-weight: bold;
+    display: inline-block;
+    padding: 5px 20px;
+    box-shadow: 3px 5px 8px #38234f40;
+    animation: balancar 3s ease-in-out infinite alternate; /*faz a animação de balançar*/
+}
+.titulo_sour span:nth-child(1) {
+    color: #c92e70;
+    background-color: #fff3d4;
+    transform: rotate(-8deg);
+    font-family: Arial, Helvetica, sans-serif;
+}.titulo_sour span:nth-child(2) {
+    color: #38234f;
+    background-color: #ffffff;
+    transform: rotate(5deg);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    animation-delay: -0.8s; /*atrasar a animação do segundo recorte*/
+}.titulo_sour span:nth-child(3) {
+    color: #243a58;
+    background-color: #88d2c9;
+    transform: rotate(-6deg);
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    animation-delay: -1.5s; /*atrasar a animação do terceiro recorte*/
+}.titulo_sour span:nth-child(4) {
+    color: #632c60;
+    background-color: #f7cf61;
+    transform: rotate(8deg);
+    font-family: 'Times New Roman', Times, serif;
+    animation-delay: -2.2s; /*atrasar a animação do quarto recorte*/
+}
+@keyframes balancar{
+    0%{
+        transform: rotate(-8deg) translateY(0);
+    }
+    50%{
+        transform: rotate(5deg) translateY(-10px);
+    }
+    100%{
+        transform: rotate(-3deg) translateY(5px);
+    }
+}
+.sobre_sour{
+    display: flex;
+    align-items:center;
+    gap: 40px; /*distanciar a imagem do texto*/
+    margin: 40px;
+    background-color: #e8ddf5;
+    padding: 40px;
+    border-radius: 15px;
+}
+/* aparencia da capa do album */
+.sobre_sour img {
+    width: 350px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+    box-shadow: 5px 5px 15px #38234f40;
+    transition: all 0.3s ease-in-out;
+}
+.sobre_sour img:hover {
+    transform: scale(1.05);
+}
+.texto_sour h2 {
+    font-family: Georgia, sans-serif;
+    font-size: 45px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-style: italic;
+    color: #38234f;
+}
+
+.texto_sour p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+.texto_sour h2:hover {
+    color: #632c60;
+    transition: all 0.3s ease-in-out;
+    transform: scale(1.05);
+    font-family: 'Earwig Factory', sans-serif;
+}
+.texto_sour p:hover {
+    color: #632c60;
+    transition: all 0.3s ease-in-out;
+    transform: scale(1.02);
+}
+.tracklist_sour {
+    text-align: center;
+    padding: 40px;
+    margin: 40px;
+}
+.pilha_fitas{
+    max-width: 600px;
+    margin: 0 auto;
+}
+.fita{
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    background-color: #f4cb70;
+    padding:15px;
+    border: 2px solid #38234f;
+    border-radius: 5px;
+    box-shadow: 5px 7px 0px #38234f;
+    margin-bottom: 12px;
+    transition: transform 0.3s ease-in-out;
+    position: relative;
+}
+.fita:hover {
+    transform: translateX(15px);
+}
+.fita:nth-child(1) {
+    background-color: #f4cb70;
+}
+.fita:nth-child(2) {
+    background-color: #e6a0bd;
+}
+.fita:nth-child(3) {
+    background-color: #88d2c9;
+}
+.fita:nth-child(4) {
+    background-color: #f5e8d3;
+}
+.fita:nth-child(5) {
+    background-color: #d4b9e8;
+}
+.fita:nth-child(6) {
+    background-color: #b8d99a;
+}
+.fita:nth-child(7) {
+    background-color: #a9c7ed;
+}
+.fita:nth-child(8) {
+    background-color: #f5b5a0;
+}
+.fita:nth-child(9) {
+    background-color: #e5d685;
+}
+.fita:nth-child(10) {
+    background-color: #d5a6cb;
+}
+.fita:nth-child(11) {
+    background-color: #e8ddf5;
+}
+/* personalizar os elementos de cada fita */
+.numero_faixa {
+    font-family: monospace;
+    font-size: 18px;
+}
+
+.nome_faixa {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.fita a {
+    color: #38234f;
+    text-decoration: none;
+    font-size: 22px;
+    transition: transform 0.3s;
+}
+
+.fita a:hover {
+    transform: scale(1.2);
+}
+.tracklist_sour h2 {
+    font-family: 'Earwig Factory', sans-serif;
+    font-size: 65px;
+    font-weight: normal;
+    margin-bottom: 30px;
+    transition: all 0.3s ease-in-out;
+}
+.tracklist_sour h2:hover {
+    color: #632c60;
+    transform: scale(1.05);
+}
+/* Caixa com o significado da musica */
+
+.descricao_faixa {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 20px); /*posiciona a descricao 20px a direita da fita */
+    transform: translateY(-50%); /* centraliza a descricao verticalmente */
+    width: 220px;
+    background-color: #38234f;
+    color: #ffffff;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1.5;
+    margin: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+/* secao de videoclipes */
+.videoclipes {
+    margin: 40px;
+    padding: 40px;
+    text-align: center;
+}
+.tema_sour .videoclipes h2 {
+    font-family: 'Earwig Factory', sans-serif;
+    font-size: 60px;
+    font-weight: normal;
+    font-style: normal;
+    color: #38234f;
+    margin-bottom: 40px;
+    transition: all 0.3s ease-in-out;
+}
+
+/* colocar os clipes em duas colunas */
+
+.lista_videos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* estrutura dos cartoes */
+
+.video {
+    display: block;
+    padding: 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* cor dos dos cartoes de SOUR */
+
+.tema_sour .video {
+    background-color: #e8ddf5;
+    color: #38234f;
+    box-shadow: 5px 7px 0 #7955a6;
+}
+
+/* area que contem a imagem e o botao */
+
+.capa_video {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.capa_video img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease-in-out;
+}
+
+/* uma camada escura que aparece sobre a imagem */
+
+.assistir {
+    position: absolute;
+    inset: 0; /*faz a camada escura ocupar toda a área da imagem.*/
+    background-color: #21132b99;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* circulo do botao de reproducao (tambem procurei na internet) */
+
+.botao_play {
+    width: 60px;
+    height: 60px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* cria o triangulo do play utilizando bordas (esse eu procurei na internet)*/
+
+.botao_play::before {
+    content: "";
+    border-left: 18px solid #ffffff;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    margin-left: 5px;
+}
+
+/* nomes dos videos */
+
+.video h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin: 15px 0 5px;
+}
+
+/* levanta o cartao */
+
+.video:hover,
+.video:focus-visible {
+    transform: translateY(-5px);
+}
+
+/* zoom na imagem */
+
+.video:hover img,
+.video:focus-visible img {
+    transform: scale(1.08);
+}
+
+/* revela o botao de reproducao */
+
+.video:hover .assistir,
+.video:focus-visible .assistir {
+    opacity: 1;
+}
+.videoclipes h2:hover {
+    color: #632c60;
+    transform: scale(1.05);
+}
+
+/*GUTS*/
+.tema_guts .logo{
+    width: 160px;
+    height: auto;
+    filter: none;
+    transition: all 0.3s ease-in-out;
+}
+.tema_guts .logo:hover {
+    transform: scale(1.08);
+}
+.tema_guts header{
+    background-color: #251624;
+}
+.tema_guts .submenu{
+    background-color: #392039;
+    border: 1px solid #8b233d;
+    box-shadow: 0 5px 15px #00000040;
+}
+.tema_guts .submenu a:hover {
+    background-color: #8b233d;
+    color: #ffffff;
+}
+.tema_guts nav a {
+    color: #f0e4db;
+    transition: color 0.3s ease-in-out;
+}
+.tema_guts nav a:hover {
+    color: #e8798f;
+}
+.tema_guts nav a.ativo {
+    color: #e8798f;
+    text-decoration: underline;
+    text-decoration-color: #d34a60;
+    text-underline-offset: 5px;
+}
+.tema_guts footer {
+    background-color: #251624;
+    color: #f0e4db;
+    border-top: 2px solid #8b233d;
+}
+.hero_guts{
+    text-align: center;
+    padding: 70px 20px;
+}
+.hero_guts h1{
+    font-family: 'DK Longreach', sans-serif;
+    font-size: 210px;
+    font-weight: normal;
+    color: #f0e4db;
+    letter-spacing: 1px;
+    text-shadow: 6px 8px 0 #8b233d;
+    rotate: -2deg;
+    margin: 0;
+    line-height: 1;
+    position: relative;
+    display:inline-block
+}
+.hero_guts h1::before, .setlist_guts h2::before, .filmes_guts h2::before{
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 7px;
+    background-color: #d34a60;
+    border-radius: 40% 10%;
+    transform-origin: left;
+    animation: riscar 3s linear infinite;
+}
+.hero_guts h1::after, .setlist_guts h2::after, .filmes_guts h2::after{
+    content: "";
+    position: absolute;
+    bottom: -20px;
+    left: 7.5%;
+    width: 85%;
+    height: 4px;
+    background-color: #d34a60;
+    border-radius: 40% 10%;
+    transform-origin: right;
+    animation: riscar_segundo 3s linear infinite
+}
+@keyframes riscar {
+    0% {
+        transform: scaleX(0);
+    }
+
+    20%, 85% {
+        transform: scaleX(1);
+    }
+
+    100% {
+        transform: scaleX(0);
+    }
+}
+/*segundo risco */
+@keyframes riscar_segundo {
+    0%, 20% {
+        transform: scaleX(0);
+    }
+
+    40%, 85% {
+        transform: scaleX(1);
+    }
+
+    100% {
+        transform: scaleX(0);
+    }
+}
+.hero_guts p{
+    font-size: 20px;
+    font-style: italic;
+    color: #d6b9df;
+    margin-top: 30px;
+    line-height: 1.6;
+}
+.capa_guts{
+    position: relative;
+    width: 350px;
+    height: 350px;
+    flex-shrink: 0;
+    box-shadow: 8px 8px 0 #8b233d;
+    overflow: hidden;
+    transition: transform 0.3s ease-in-out;
+}
+.sobre_guts{
+    display: flex;
+    align-items:center;
+    gap: 40px;
+    margin: 40px;
+    padding: 40px;
+    background-color: #302139;
+    border-left: 5px solid #8b233d;
+    border-radius: 5px;
+    transition: box-shadow 0.4s ease-in-out;
+}
+.capa_guts:hover{
+    transform: scale(1.02);
+}
+.sobre_guts .capa_guts img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    box-shadow: none;
+    transition: opacity 0.6s ease-in-out;
+}
+/*agora vou colocar a capa deluxe em cima da capa standard*/
+.capa_deluxe{
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    object-position: 50% 50%; /* centralizar a imagem da capa deluxe pq o enquadramento dela é diferente */
+}
+.capa_guts:hover .capa_deluxe, .capa_guts:focus .capa_deluxe {
+    opacity: 1;
+}
+.etiqueta_guts{
+    font-family: monospace;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #e8798f;
+    display: block;
+}
+.dados_guts {
+    display: flex;
+    gap: 30px;
+    border-top: 1px solid #67415e;
+    padding-top: 20px;
+    margin-top: 25px;
+    font-family: monospace;
+    color: #e8798f;
+    font-size: 14px;
+}
+.texto_guts h2{
+    font-family: 'DK Longreach', sans-serif;
+    font-size: 55px;
+    font-weight: normal;
+    color: #e8798f;
+    margin: 15px 0 20px;
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    display: inline-block;
+}
+/* vou botar um sublinhado nesse subtitulo tambem */
+.texto_guts h2::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #d34a60;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease-in-out;
+}
+.sobre_guts:hover .texto_guts h2::after {
+    transform: scaleX(1);
+}
+.sobre_guts:hover{
+    box-shadow: 0 0 25px #8b233d66;
+}
+.sobre_guts:hover .texto_guts h2 {
+    color: #f0e4db;
+    transform: translateX(8px);
+}
+.setlist_guts{
+    margin: 40px;
+    padding: 40px;
+    text-align: center;
+}
+.lista_guts{
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: #21192d;
+    border: 1px solid #67415e;
+}
+.setlist_guts h2{
+    font-family: 'DK Longreach', sans-serif;
+    font-size: 85px;
+    font-weight: normal;
+    color: #f0e4db;
+    text-shadow: 4px 5px 0 #8b233d;
+    rotate: -3deg;
+    display: inline-block;
+    position: relative;
+    margin-bottom: 60px;
+}
+.cabecalho_setlist{
+    display: flex;
+    justify-content: space-between;
+    font-family: monospace;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #e8798f;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #8b233d;
+}
+.faixa_guts{
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 20px 15px;
+    border-bottom: 1px solid #67415e;
+    position: relative;
+    transition: all 0.3s ease-in-out;
+}
+.numero_guts{
+    font-family: 'DK Longreach', sans-serif;
+    font-size: 40px;
+    color: #e8798f;
+    width: 60px;
+    text-align: center;
+    font-weight: normal;
+}
+.nome_guts{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 22px;
+    color: #f0e4db;
+    text-align: left;
+    flex: 1; /* para o nome ocupar o espaco entre o numero e o botao de reproducao*/
+    font-weight: bold;
+    text-transform: uppercase; /*deixar as letra tudo maiuscula*/
+}
+.faixa_guts:hover{
+    background-color: #39243e;
+    transform: translateX(8px);
+    border-bottom-color: #d34a60;
+    z-index: 20;
+}
+.faixa_guts a{ /*botao de play*/
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #e8798f;
+    color: #e8798f;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: all 0.3s ease-in-out;
+    flex-shrink: 0;
+}
+.faixa_guts a:hover{
+    background-color: #8b233d;
+    color: #ffffff;
+    border-color: #8b233d;
+    transform: scale(1.1);
+}
+#botao_spilled{
+    width: 100%;
+    background-color: #8b233d;
+    color: #f0e4db;
+    font-family: 'DK Longreach', sans-serif;
+    font-size: 30px;
+    padding: 20px;
+    margin-top: 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+#botao_spilled:hover{
+    background-color: #b52e4e;
+    transform: scale(1.02);
+}
+#faixas_spilled{
+    display: none;
+}
+.tema_guts .descricao_faixa{
+    background-color: #39243e;
+    color: #f0e4db;
+    border-left: 4px solid #d34a60;
+    border-radius: 5px;
+    text-align: left;
+    box-shadow: 0 0 15px #8b233d66;
+}
+.filmes_guts{
+    margin: 40px;
+    padding: 40px;
+    text-align: center;
+}
+.filmes_guts h2{
+    font-family: 'DK Longreach';
+    font-size: 85px;
+    font-weight: normal;
+    color: #f0e4db;
+    text-shadow: 4px 5px 0 #8b233d;
+    rotate: -3deg;
+    display: inline-block;
+    position: relative;
+    margin-bottom: 40px;
+}
+.legenda_filmes{
+    font-family: monospace;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #e8798f;
+    margin-bottom: 35px;
+}
+.pelicula_guts{
+    position: relative;
+    background-color: #08070a;
+    padding: 35px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-radius: 5px;
+}
+/*basicamente pesquisei como poderia fazer esses efeitos de pelicula, com furos cinzas e etc*/
+.pelicula_guts::before,
+.pelicula_guts::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    height: 12px;
+    background: repeating-linear-gradient(
+        to right,
+        #71637a 0px,
+        #71637a 12px,
+        transparent 12px,
+        transparent 22px
+    );
+}
+/*posicionar onde vai ficar os furo*/
+.pelicula_guts::before {
+    top: 10px;
+}
+.pelicula_guts::after {
+    bottom: 10px;
+}
+/*organiza as fotos horinzontal*/
+.carrossel_guts{
+    display: flex;
+    gap: 20px;
+    scrollbar-width: none;
+    overflow-x: auto; /*esse overflow x permite q o conteudo seja rolado pro lado quando ultrapassar a largura disponivel*/
+}
+/*esconde a barra de rolagem*/
+.carrossel_guts::-webkit-scrollbar{
+    display: none;
+}
+.filme_guts{
+    flex: 0 0 calc(50% - 10px); /*pra mostrar so dois*/
+    background-color: #151019;
+    color: #f0e4db;
+    text-decoration: none;
+    border: 1px solid #67415e;
+    box-sizing: border-box;
+    transition: all 0.3s ease-in-out;
+}
+/*pensei em deixar as imagens em preto e branco e so mudar quando passar o mouse em cima*/
+.filme_guts img{
+    filter: grayscale(100%); /*adicionei esse filtro preto e branco na capa do clipe*/
+    transition: all 0.3s ease-in-out;
+}
+.filme_guts:hover img{
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+.filme_guts h3{
+    font-family: monospace;
+    font-size: 16px;
+    color: #e8798f;
+    padding: 13px;
+}
+/*vou usar o mesmo botao que usei no sour, dai so preciso colocar a classe amo*/
+.filme_guts:hover .assistir, .filme_guts:focus-visible .assistir{
+    opacity: 1;
+}
+.controles_filmes{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 25px;
+    font-family: monospace;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #e8798f;
+}
+.controles_filmes button{
+    border-radius: 13px;
+    width: 45px;
+    height: 45px;
+    background: transparent;
+    border: 1px solid #e8798f;
+    font-size: 20px;
+    color: #e8798f;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+
+}
+.controles_filmes button:hover{
+    background-color: #8b233d;
+    color: #ffffff;
+    transform: scale(1.10);
+}
+/* como vou usar muitas cores vou criar variaveis, pq da trabalho (usei o claudio)*/
+.tema_pretty_sad {
+    /* girl so in love */
+    --rosa: #f7d5df;
+    --rosa_claro: #fae3e9;
+    --rosa_antigo: #c77c91;
+    --rosa_hover: #e9a6b8;
+    --creme: #faf1e7;
+    --cereja: #a32940;
+    --vinho: #762239;
+    --verde_oliva: #879171;
+    /* purple */
+
+    --lilas: #b5a0ca;
+    --violeta: #604267;
+    /* you seem pretty sad */
+
+    --azul: #b8ccdf;
+    --azul_antigo: #859ab5;
+    --azul_escuro: #485b78;
+    --perola: #e9e8ef;
+    --grafite: #302c3c;
+
+    /* cores dinamicas da pagina, ai vou usar js pra mudar as cores da pagina */
+    --fundo: var(--rosa);
+    --fundo_header: var(--rosa_claro);
+    --texto: var(--vinho);
+    --destaque: var(--cereja);
+    --borda: var(--rosa_antigo);
+
+    background-color: var(--fundo);
+    color: var(--texto);
+}
+.tema_pretty_sad header{
+    background-color: var(--fundo_header);
+    border-bottom: 1px solid var(--borda);
+    transition: background-color 0.4s ease-in-out;
+}
+.tema_pretty_sad .logo{
+    width: 65px;
+    height: auto;
+    transition: transform 0.3s ease-in-out;
+}
+.tema_pretty_sad nav a{
+    font-family: 'Just Like Heaven';
+    font-size: 28px;
+    font-weight: normal;
+    color: var(--destaque);
+    transition: color 0.3s ease-in-out;
+}
+.tema_pretty_sad .logo:hover{
+    transform: scale(1.08);
+}
+.tema_pretty_sad nav a:hover{
+    color: var(--violeta);
+}
+.tema_pretty_sad nav a.ativo{
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+.tema_pretty_sad .submenu{
+    background-color: var(--fundo_header);
+    border: 1px solid var(--borda);
+    width: 280px;
+    border-radius: 10px;
+    z-index: 1;
+}
+.tema_pretty_sad .submenu a{
+    font-size: 24px;
+    line-height: 1.4;
+}
+.tema_pretty_sad .submenu a:hover{
+    background-color: var(--rosa_hover);
+    color: var(--vinho);
+}
+.tema_pretty_sad footer{
+    background-color: var(--fundo_header);
+    color: var(--texto);
+    border-top: 1px solid var(--borda);
+}
+/* queria algo diferente para borda inferior da header entao descobri esse acabamento em rendas*/
+
+.tema_pretty_sad header::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: radial-gradient( /*memso gradiete que usei pra fazer os furos repetidos no guts*/
+        ellipse at top,
+        var(--fundo_header) 68%,
+        transparent 72%
+    );
+    background-size: 24px 12px;
+    background-repeat: repeat-x; /*pra repetir horizontal (eixo x)*/
+    pointer-events: none;
+}
+.hero_pretty_sad {
+    text-align: center;
+    padding: 50px 20px;
+    position: relative;
+}
+.etiqueta_pretty_sad {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 5px;
+    color: var(--vinho);
+    text-transform: uppercase;
+}
+.hero_pretty_sad h1 {
+    font-family: 'Just Like Heaven', cursive;
+    font-size: 90px;
+    font-weight: normal;
+    color: var(--vinho);
+    margin: 25px 0;
+    line-height: 0.9;
+}
+.hero_pretty_sad h1 span {
+    display: block;
+}
+.hero_pretty_sad .pretty_sad {
+    font-size: 130px;
+    color: var(--azul_escuro);
+}
+.hero_pretty_sad .so_in_love {
+    font-size: 150px;
+    color: var(--cereja);
+}
+.hero_pretty_sad p {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--texto);
+    margin-top: 30px;
+}
+/* la vermelha animada */
+
+.la_vermelha {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* estilo do fio */
+.la_vermelha path {
+    fill: none; /* deixa o desenho sem preenchimento */
+    stroke: var(--cereja);
+    stroke-width: 3px; /*grossura do fio*/
+    stroke-linecap: round; /* deixa as pontas arredondadas */
+    stroke-dasharray: 2000; /* define o tamanho dos tracos do fio */
+    stroke-dashoffset: 2000;  /* esconde o fio antes da animacao */
+    animation: costurar 5s ease-in-out forwards; /* pra aparecer o fio e deixar ele visivel no final */
+}
+/* animacao do fio */
+@keyframes costurar {
+    from {
+        stroke-dashoffset: 2000; /*fio escondido*/
+    }
+
+    to {
+        stroke-dashoffset: 0; /*fio visivel*/
+    }
+}
+/* posicionar o texto acima do fio */
+.hero_pretty_sad h1,
+.hero_pretty_sad p,
+.etiqueta_pretty_sad {
+    position: relative;
+    z-index: 1;
+}
+.sobre_pretty_sad{
+    display: flex;
+    text-align: center;
+    gap: 50px;
+    padding: 40px;
+    background-color: var(--creme);
+    border: 1px solid var(--rosa_antigo);
+    position: relative;
+    border-radius: 5px;
+    margin: 60px 80px;
+}
+.album_pretty_sad{
+    flex-shrink: 0;
+    align-items: center;
+}
+.capa_pretty_sad{
+    position: relative;
+    width: 350px;
+    height: 350px;
+    overflow: hidden;
+    border: 8px solid white;
+    box-shadow: 0 5px 20px #76223926;
+    transition: transform 0.3s ease-in-out;
+}
+.capa_pretty_sad img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.6s ease-in-out;
+}
+.capa_pretty_sad .contracapa{
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+}
+.capa_pretty_sad:hover .contracapa{
+    opacity: 1;
+}
+.capa_pretty_sad:hover{
+    transform: scale(1.03);
+}
+.contracapa img{
+    object-fit: cover;
+    filter: none;
+}
+.album_pretty_sad p{
+    font-family: 'Just Like Heaven', cursive;
+    font-size: 24px;
+    color: var(--cereja);
+    margin-top: 15px;
+}
+.texto_pretty_sad h2{
+    font-family: 'Just Like Heaven';
+    font-weight: normal;
+    color: var(--cereja);
+    margin-top: 15px 0;
+    font-size: 65px;
+    transition: all 0.3s ease-in-out;
+    line-height: 1.2;
+}
+.texto_pretty_sad{
+    flex: 1;
+    text-align: left;
+}
+.texto_pretty_sad p{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: var(--vinho);
+    line-height: 1.8;
+    font-size: 18px;
+    text-align: left;
+}
+.dados_pretty_sad{
+    display: flex;
+    gap: 30px;
+    border-top: 1px solid var(--rosa_antigo);
+    padding-top: 20px;
+    margin-top: 25px;
+}
+.dados_pretty_sad span{
+    font-family: 'Just Like Heaven';
+    font-size: 26px;
+    color: var(--cereja);
+}
+.sobre_pretty_sad:hover .texto_pretty_sad h2 {
+    transform: translateX(8px);
+    color: var(--violeta);
+}
+.sobre_pretty_sad::before { /*borda tracejada*/
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    right: 10px;
+    left: 10px; /* distancia da borda externa */
+    border: 1px dashed var(--rosa_antigo);
+    border-radius: 3px;
+    pointer-events: none; /* n interfirir nas interacoes */
+}
+.capitulo_pretty_sad{
+    text-align: center;
+    margin: 60px;
+    padding: 40px;
+}
+.capitulo_pretty_sad h2{
+    font-family: 'Just Like Heaven';
+    font-size: 100px;
+    font-weight: normal;
+    color: var(--cereja);
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.frase_capitulo{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--vinho);
+}
+.lista_cartas{
+    max-width: 750px;
+    align-items: center;
+    margin: 40px auto 0;
+}
+.carta{
+    background-color: var(--creme);
+    border: 1px solid var(--rosa_antigo);
+    border-radius: 5px;
+    margin-bottom: 20px;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+/* costura da carta */
+.carta::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed var(--rosa_antigo);
+    pointer-events: none;
+}
+/* movimenta a carta ao passar o mouse */
+.carta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px #76223926;
+}
+.abrir_carta{
+    width: 100%;
+    align-items: center;
+    gap: 25px;
+    padding: 25px;
+    background: transparent;
+    cursor: pointer;
+    border: none;
+    display: flex;
+}
+.numero_carta{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 20px;
+    color: var(--cereja);
+}
+.nome_carta{
+    font-family: 'Just Like Heaven';
+    font-size: 35px;
+    color: var(--vinho);
+    text-align: left;
+    flex: 1;
+}
+.icone_carta{
+    font-size: 30px;
+    color: var(--cereja);
+}
+.conteudo_carta{
+    display: none;
+    padding: 25px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: var(--vinho);
+    line-height: 1.6;
+}
+.conteudo_carta a{
+    color: var(--cereja);
+    font-weight: bold;
+    text-decoration: none;
+}
+/* transicao p purple */
+.transicao_purple {
+    min-height: 65vh;
+    padding: 60px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+/* fio de la embaracado */
+.la_purple {
+    width: 80%;
+    max-width: 500px;
+    margin-bottom: 20px;
+}
+.la_purple path {
+    fill: none;
+    stroke: var(--cereja);
+    stroke-width: 2px;
+    stroke-linecap: round;
+}
+/* titulo de purple */
+.transicao_purple h2 {
+    font-family: 'Just Like Heaven', cursive;
+    font-size: 160px;
+    font-weight: normal;
+    color: var(--violeta);
+    margin: 10px 0;
+    line-height: 1;
+}
+.transicao_purple p {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--grafite);
+    margin-bottom: 30px;
+}
+/* botao para ouvir a musica */
+.ouvir_purple {
+    font-family: 'Just Like Heaven', cursive;
+    font-size: 28px;
+    color: var(--violeta);
+    border: 1px solid var(--violeta);
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+.ouvir_purple:hover {
+    background-color: var(--violeta);
+    color: var(--creme);
+    transform: scale(1.05);
+}
+.capitulo_pretty_sad .pretty_sad h2{
+    color: var(--azul_escuro);
+}
+.pretty_sad .etiqueta_pretty_sad{
+    color: var(--azul_escuro);
+}
+.pretty_sad .frase_capitulo{
+    color: var(--grafite);
+}
+.pretty_sad .carta{
+    background-color: var(--perola);
+    border-color: var(--azul_antigo);
+}
+.pretty_sad .numero_carta{
+    color: var(--azul_escuro);
+}
+.pretty_sad .nome_carta{
+    color: var(--grafite);
+}
+.pretty_sad .icone_carta{
+    color: var(--azul_escuro);
+}
+.pretty_sad .conteudo_carta{
+    color: var(--grafite);
+}
+.pretty_sad .conteudo_carta a{
+    color: var(--azul_escuro);
+}
+/* videoclipes da terceira era */
+
+.filmes_pretty_sad {
+    margin: 60px 40px;
+    padding: 40px;
+    text-align: center;
+}
+
+.filmes_pretty_sad h2 {
+    font-family: 'Just Like Heaven', cursive;
+    font-size: 85px;
+    font-weight: normal;
+    color: var(--azul_escuro);
+    margin: 20px 0;
+}
+
+.filmes_pretty_sad p {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--grafite);
+}
+
+/* organiza as fotografias lado a lado */
+
+.fotografias_pretty_sad {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+    max-width: 850px;
+    margin: 60px auto;
+}
+
+/* estilo das fotografias */
+
+.foto_clipe {
+    display: block;
+    background-color: var(--creme);
+    padding: 12px;
+    color: var(--cereja);
+    text-decoration: none;
+    box-shadow: 0 5px 15px #302c3c26;
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.foto_clipe h3 {
+    font-family: 'Just Like Heaven', cursive;
+    font-size: 32px;
+    font-weight: normal;
+    margin: 20px 0 10px;
+}
+
+/* coloca um coracao abaixo do nome */
+
+.foto_clipe h3::after {
+    content: "♡";
+    display: block;
+    font-size: 24px;
+}
+
+/* deixa os clipe inclinados */
+
+.foto_clipe:nth-child(odd) {
+    transform: rotate(-3deg);
+}
+
+.foto_clipe:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+/* endireitar e aumentara foto ao passar o mouse */
+
+.foto_clipe:hover,
+.foto_clipe:focus-visible {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 0 8px 25px #302c3c40;
+}
+
+/* reaproveitar o efeito dos outros clipes */
+
+.foto_clipe:hover .assistir,
+.foto_clipe:focus-visible .assistir {
+    opacity: 1;
+}
+
+.foto_clipe .assistir {
+    background-color: #76223999;
+}
+
+.foto_clipe .capa_video {
+    border-radius: 0;
+}
+/* despedida da terceira era */
+.filmes_pretty_sad .despedida_pretty_sad {
+    font-family: 'Just Like Heaven', cursive;
+    font-size: 45px;
+    font-style: normal;
+    color: var(--azul_escuro);
+    margin-top: 80px;
+}
+@view-transition{ /*quando mudar de pagina ficar mais suave, nao precisei usar js*/
+    navigation: auto
+}
+
+
+/* pagina de carreira */
+.tema_carreira {
+    background-color: #18141d;
+    color: #f5eef9;
+}
+/* apresentacao */
+.biografia {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin: 60px auto;
+    padding: 40px;
+    max-width: 1100px;
+}
+.biografia img {
+    width: 350px;
+    border-radius: 10px;
+    box-shadow: 8px 8px 0 #583d83;
+    transition: all 0.3s ease-in-out;
+}
+.biografia img:hover{
+    transform: scale(1.10);
+}
+.texto_biografia span {
+    color: #c0a1df;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+.texto_biografia h1 {
+    font-size: 60px;
+    margin: 20px 0;
+}
+.texto_biografia p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+/* linha do tempo */
+.linha_tempo {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 30px;
+}
+.linha_tempo h2,
+.conquistas h2 {
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+/* cada momento da carreira */
+.momento {
+    position: relative;
+    margin-left: 20px;
+    padding: 25px 35px;
+    border-left: 2px solid #9e7aca;
+}
+/* bolinha da linha do tempo */
+.momento::before {
+    content: "";
+    position: absolute;
+    top: 30px;
+    left: -7px;
+    width: 12px;
+    height: 12px;
+    background-color: #c0a1df;
+    border-radius: 50%;
+}
+.momento span {
+    font-size: 24px;
+    font-weight: bold;
+    color: #c0a1df;
+}
+.momento h3 {
+    font-size: 26px;
+    margin: 10px 0;
+}
+.momento p {
+    line-height: 1.6;
+    color: #d6c8e0;
+}
+/* conquistas */
+.conquistas {
+    padding: 40px;
+    margin: 60px auto;
+    max-width: 1100px;
+}
+.lista_conquistas {
+    display: flex;
+    gap: 25px;
+}
+.premio {
+    flex: 1;
+    background-color: #30243e;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #583d83;
+    border-radius: 10px;
+    transition: all 0.3s ease-in-out;
+}
+.premio span {
+    font-size: 50px;
+    color: #e6c37b;
+}
+.premio h3 {
+    font-size: 22px;
+}
+.premio p {
+    color: #c0a1df;
+}
+.premio:hover {
+    transform: scale(1.10)
+}
+/* por fim a pagina da galeria */
+.galeria {
+    padding: 40px;
+    margin: 40px auto;
+    max-width: 1200px;
+    text-align: center;
+}
+.galeria h1 {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+.galeria p {
+    font-size: 18px;
+    color: #c0a1df;
+    margin-bottom: 40px;
+}
+/*fotos no estilo pinterest */
+.mural_galeria {
+    column-count: 4; /* quantidade de colunas */
+    column-gap: 20px; /* distancia entre as colunas */
+}
+.mural_galeria img {
+    width: 100%;
+    height: auto; /* mantem a proporcao da foto */
+    display: block;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    break-inside: avoid; /* pra n dividir a foto entre colunas */
+    transition: transform 0.3s, filter 0.3s;
+}
+/* efeito ao passar o mouse */
+.mural_galeria img:hover {
+    transform: scale(1.03);
+    filter: brightness(1.1);
+}
