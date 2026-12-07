@@ -81,8 +81,8 @@ $(document).ready(function() {
     botao.attr("aria-expanded", !aberta);
 
     });
-    // transicao de cores da terceira era (uma das unicas partes que utilizei bastante IA nao estudei isso em java)
-
+    // transicao de cores desenvolvida com auxilio de ia
+    // funcionalidade baseada na rolagem e nas variaveis do css
 if ($(".tema_pretty_sad").length && $("#purple").length) {
 
     function atualizarCores() {
